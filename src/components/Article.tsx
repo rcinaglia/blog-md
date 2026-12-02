@@ -4,7 +4,7 @@ import { Link } from '@tanstack/react-router'
 export interface ArticleSummary {
   slug: string;
   title: string;
-  date: string;
+  date: Date;
   cover_image: string;
   tags?: string[] | undefined;
   summary: string;
@@ -16,7 +16,7 @@ interface ArticleProps {
 
 
 export default function Article({ article }: ArticleProps) {
-  const date = new Date(article.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+  const date = article.date.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
   
   /*
   const categoryLabel = article.tags.length > 0

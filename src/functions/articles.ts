@@ -30,7 +30,7 @@ let indexCache: { articles: ArticleMeta[], builtAt: number } | null = null
 const articleMetaSchema = z.object({
     title: z.string(),
     cover_image: z.string(),
-    date: z.string(),
+    date: z.coerce.date(),
     tags: z.array(z.string()).optional(),
     draft: z.boolean().default(false),
     summary: z.string(),
@@ -50,13 +50,14 @@ async function buildIndex(): Promise<ArticleMeta[]> {
             const slug = filename.replace(/\.md$/, '')
             const raw = await fs.readFile(path.join(articlesDir, filename), "utf-8")
             const { data } = matter(raw)
+            if(data.draft) return null
             return { slug, ...articleMetaSchema.parse(data) }
         })
     )
 
     return articles
-        .filter((a) => !a.draft)
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .filter((a) => a != null)
+        .sort((a, b) => b.date.getTime() - a.date.getTime())
 }
 
 async function getIndex(): Promise<ArticleMeta[]> {
@@ -109,7 +110,7 @@ export const getArticles = createServerFn({ method: 'GET' })
                 if (!wantedTags.some((t) => articleTags.includes(t))) return false
             }
 
-            const articleTs = new Date(a.date).getTime()
+            const articleTs = a.date.getTime()
             if (fromTs !== undefined && articleTs < fromTs) return false
             if (toTsInclusive !== undefined && articleTs > toTsInclusive) return false
 
@@ -213,13 +214,7 @@ export const getArticleBySlug = createServerFn({ method: 'GET' })
 
         return {
             slug,
-            meta: frontmatter as {
-                title: string,
-                date: string,
-                tags?: string[],
-                cover_image: string,
-                summary: string,
-            },
+            meta: articleMetaSchema.parse(frontmatter),
             html
         }
     })

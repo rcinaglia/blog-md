@@ -48,7 +48,7 @@ export const Route = createFileRoute('/articles/$slug')({
 function RouteComponent() {
   const article = Route.useLoaderData()
 
-  const date = new Date(article.meta.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })
+  const date = article.meta.date.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })
   return <div className="min-h-screen flex flex-col">
 
     <Header />
