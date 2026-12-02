@@ -43,7 +43,7 @@ export default function Article({ article }: ArticleProps) {
             {date}
             <div className='flex flex-row gap-x-2'>
               {article.tags?.map((t) => {
-                return <div key={t} className='line-clamp-1 py-0.5 px-1 border-white/10 bg-black/10 border uppercase text-xs rounded-lg'>
+                return <div key={t} className='line-clamp-1 py-0.5 px-1 border-white/10 bg-black/10 border uppercase text-xs rounded-md'>
                     {t}
                 </div>
               })}

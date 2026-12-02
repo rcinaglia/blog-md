@@ -68,7 +68,7 @@ function RouteComponent() {
             <span>{date}</span>
             <div className='flex flex-row gap-x-2'>
               {article.meta.tags?.map((t) => {
-                return <div key={t} className='py-0.5 px-1 border-white/10 bg-black/10 border uppercase text-xs'>
+                return <div key={t} className='py-0.5 px-1 border-white/10 bg-black/10 border uppercase text-xs rounded-md'>
                   {t}
                 </div>
               })}
